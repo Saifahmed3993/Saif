@@ -439,42 +439,8 @@
             border: 1px solid rgba(0, 217, 255, 0.2);
         }
         
-        /* Project Filter */
-        .project-filter {
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            margin-bottom: 2rem;
-        }
-        
-        .filter-btn {
-            background: rgba(0, 217, 255, 0.1);
-            border: 1px solid rgba(0, 217, 255, 0.2);
-            color: var(--text);
-            padding: 8px 16px;
-            margin: 5px;
-            border-radius: 20px;
-            transition: all 0.3s;
-            cursor: pointer;
-            font-size: 0.9rem;
-        }
-        
-        .filter-btn.active, .filter-btn:hover {
-            background: var(--accent);
-            color: #000;
-        }
-        
-        .project-item {
-            transition: all 0.3s ease;
-        }
-        
-        .project-item.hidden {
-            display: none;
-        }
-
-        /* تحسينات iPhone 13 والهواتف المحمولة */
-        /* iPhone 13 (390x844) وأحجام مشابهة */
-        @media (max-width: 428px) {
+        /* Mobile-First Responsive Design */
+        @media (max-width: 576px) {
             .hero {
                 padding: 120px 0 60px;
                 min-height: 90vh;
@@ -482,17 +448,14 @@
             
             .hero h1 {
                 font-size: 2.2rem;
-                line-height: 1.2;
             }
             
             .hero p {
                 font-size: 1rem;
-                padding: 0 15px;
             }
             
             .hero .lead {
                 font-size: 0.95rem;
-                padding: 0 15px;
             }
             
             .section-title h2 {
@@ -514,7 +477,6 @@
             .btn-primary {
                 padding: 10px 20px;
                 font-size: 0.9rem;
-                margin: 0.3rem;
             }
             
             .cube-container {
@@ -538,37 +500,9 @@
             .navbar-brand {
                 font-size: 1.2rem;
             }
-            
-            .project-filter {
-                gap: 5px;
-            }
-            
-            .filter-btn {
-                padding: 6px 12px;
-                font-size: 0.8rem;
-                margin: 2px;
-            }
-            
-            .timeline {
-                padding-left: 20px;
-            }
-            
-            .timeline-item:before {
-                left: -23px;
-            }
-            
-            .skill-name {
-                font-size: 0.9rem;
-            }
-            
-            .social-links a {
-                font-size: 1.1rem;
-                margin: 0 8px;
-            }
         }
         
-        /* شاشات متوسطة الحجم */
-        @media (min-width: 429px) and (max-width: 768px) {
+        @media (min-width: 577px) and (max-width: 768px) {
             .hero h1 {
                 font-size: 2.8rem;
             }
@@ -580,21 +514,15 @@
             .section-title h2 {
                 font-size: 2rem;
             }
-            
-            .filter-btn {
-                padding: 7px 14px;
-                font-size: 0.85rem;
-            }
         }
         
-        /* شاشات كبيرة الحجم */
         @media (min-width: 769px) and (max-width: 992px) {
             .hero h1 {
                 font-size: 3.2rem;
             }
         }
         
-        /* تحسينات للأداء على الهواتف */
+        /* Reduce 3D effects on mobile for better performance */
         @media (max-width: 768px) {
             .card:hover {
                 transform: translateY(-8px);
@@ -607,30 +535,9 @@
             .nav-link:hover:before {
                 width: 0;
             }
-            
-            /* تحسين تجربة اللمس */
-            .btn-primary, .btn-outline-primary, .filter-btn {
-                -webkit-tap-highlight-color: transparent;
-                touch-action: manipulation;
-            }
-            
-            .card, .timeline-item, .nav-link {
-                -webkit-tap-highlight-color: transparent;
-            }
         }
         
-        /* تحسينات خاصة لـ iPhone */
-        @supports (-webkit-touch-callout: none) {
-            .hero {
-                min-height: -webkit-fill-available;
-            }
-            
-            .btn-primary, .btn-outline-primary {
-                -webkit-appearance: none;
-            }
-        }
-        
-        /* تحسينات لتجربة اللمس */
+        /* Improve touch experience on mobile */
         @media (hover: none) {
             .card:hover {
                 transform: none;
@@ -647,35 +554,38 @@
             .social-links a:hover {
                 transform: none;
             }
-            
-            .nav-link:hover:before {
-                width: 0;
-            }
-            
-            /* إضافة تأثيرات اللمس */
-            .card:active {
-                transform: scale(0.98);
-            }
-            
-            .btn-primary:active, .btn-outline-primary:active {
-                transform: scale(0.95);
-            }
-            
-            .filter-btn:active {
-                transform: scale(0.95);
-            }
         }
 
-        /* إصلاح هيكل عناوين الأقسام */
-        .section-title h2 {
-            display: inline-block;
-            padding: 0 20px;
-            background: var(--primary);
-            position: relative;
-            z-index: 1;
-            transform: translateZ(20px);
-            color: var(--accent);
-            font-size: 2.2rem;
+        /* Project Filter */
+        .project-filter {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+        }
+        
+        .filter-btn {
+            background: rgba(0, 217, 255, 0.1);
+            border: 1px solid rgba(0, 217, 255, 0.2);
+            color: var(--text);
+            padding: 8px 16px;
+            margin: 5px;
+            border-radius: 20px;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--accent);
+            color: #000;
+        }
+        
+        .project-item {
+            transition: all 0.3s ease;
+        }
+        
+        .project-item.hidden {
+            display: none;
         }
     </style>
 </head>
@@ -729,9 +639,7 @@
     <!-- About Section -->
     <section id="about">
         <div class="container">
-            <div class="section-title">
-                <h2>About Me</h2>
-            </div>
+            <h2 class="section-title"><h2>About Me</h2></h2>
             <div class="row">
                 <div class="col-lg-8 mx-auto text-center">
                     <p class="lead">Ambitious Information Systems student and .NET Team Leader with proven experience in Full-Stack Development. Successfully completed an internship at Digital Egypt Pioneers, where I gained practical exposure to real-world projects and agile workflows.</p>
@@ -744,9 +652,7 @@
     <!-- Projects Section -->
     <section id="projects" class="bg-dark">
         <div class="container">
-            <div class="section-title">
-                <h2>My Projects</h2>
-            </div>
+            <h2 class="section-title"><h2>My Projects</h2></h2>
             
             <!-- Project Filter -->
             <div class="project-filter">
@@ -875,6 +781,102 @@
                             </div>
                         </div>
                         
+                        <!-- Project 7 -->
+                        <div class="col-md-6 col-lg-4 project-item" data-category="web">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h5 class="card-title">Landing Page</h5>
+                                    <p class="card-text">Marketing landing page with modern design.</p>
+                                    <div class="project-tags">
+                                        <span class="project-tag">HTML</span>
+                                        <span class="project-tag">CSS</span>
+                                        <span class="project-tag">JavaScript</span>
+                                    </div>
+                                    <a href="https://github.com/Saifahmed3993/Landing-Page" class="btn btn-outline-primary btn-sm mt-3">View on GitHub</a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Project 8 -->
+                        <div class="col-md-6 col-lg-4 project-item" data-category="web">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h5 class="card-title">Personal Blog</h5>
+                                    <p class="card-text">A JavaScript blog scaffold with responsive design.</p>
+                                    <div class="project-tags">
+                                        <span class="project-tag">JavaScript</span>
+                                        <span class="project-tag">HTML</span>
+                                        <span class="project-tag">CSS</span>
+                                    </div>
+                                    <a href="https://github.com/Saifahmed3993/Personal-Blog" class="btn btn-outline-primary btn-sm mt-3">View on GitHub</a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Project 9 -->
+                        <div class="col-md-6 col-lg-4 project-item" data-category="web">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h5 class="card-title">TaskFlow</h5>
+                                    <p class="card-text">Task & workflow micro-app with intuitive interface.</p>
+                                    <div class="project-tags">
+                                        <span class="project-tag">JavaScript</span>
+                                        <span class="project-tag">HTML</span>
+                                        <span class="project-tag">CSS</span>
+                                    </div>
+                                    <a href="https://github.com/Saifahmed3993/TaskFlow" class="btn btn-outline-primary btn-sm mt-3">View on GitHub</a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Project 10 -->
+                        <div class="col-md-6 col-lg-4 project-item" data-category="dotnet">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h5 class="card-title">Library Management System</h5>
+                                    <p class="card-text">C# library management project with database integration.</p>
+                                    <div class="project-tags">
+                                        <span class="project-tag">C#</span>
+                                        <span class="project-tag">.NET</span>
+                                        <span class="project-tag">SQL</span>
+                                    </div>
+                                    <a href="https://github.com/Saifahmed3993/LibraryManagmentSystem" class="btn btn-outline-primary btn-sm mt-3">View on GitHub</a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Project 11 -->
+                        <div class="col-md-6 col-lg-4 project-item" data-category="dotnet">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h5 class="card-title">Inventory System</h5>
+                                    <p class="card-text">Inventory management built with C# and database.</p>
+                                    <div class="project-tags">
+                                        <span class="project-tag">C#</span>
+                                        <span class="project-tag">.NET</span>
+                                        <span class="project-tag">SQL</span>
+                                    </div>
+                                    <a href="https://github.com/Saifahmed3993/Inventory-System" class="btn btn-outline-primary btn-sm mt-3">View on GitHub</a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Project 12 -->
+                        <div class="col-md-6 col-lg-4 project-item" data-category="web">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h5 class="card-title">Contact Form</h5>
+                                    <p class="card-text">Reusable contact form component with validation.</p>
+                                    <div class="project-tags">
+                                        <span class="project-tag">HTML</span>
+                                        <span class="project-tag">CSS</span>
+                                        <span class="project-tag">JavaScript</span>
+                                    </div>
+                                    <a href="https://github.com/Saifahmed3993/Contact-Form" class="btn btn-outline-primary btn-sm mt-3">View on GitHub</a>
+                                </div>
+                            </div>
+                        </div>
+                        
                         <!-- More Projects Link -->
                         <div class="col-12 text-center mt-4">
                             <p>Explore more projects on my GitHub including .NET applications, C++ utilities, and web development projects</p>
@@ -889,9 +891,7 @@
     <!-- Skills Section -->
     <section id="skills">
         <div class="container">
-            <div class="section-title">
-                <h2>Technical Skills</h2>
-            </div>
+            <h2 class="section-title"><h2>Technical Skills</h2></h2>
             <div class="row">
                 <div class="col-md-6">
                     <h4 class="mb-4" style="color: var(--accent);">Programming Languages</h4>
@@ -1042,9 +1042,7 @@
     <!-- Education & Experience Section -->
     <section id="education" class="bg-dark">
         <div class="container">
-            <div class="section-title">
-                <h2>Education & Experience</h2>
-            </div>
+            <h2 class="section-title"><h2>Education & Experience</h2></h2>
             <div class="row">
                 <div class="col-lg-6">
                     <h4 class="mb-4" style="color: var(--accent);">Education</h4>
@@ -1140,9 +1138,7 @@
     <!-- Contact Section -->
     <section id="contact">
         <div class="container">
-            <div class="section-title">
-                <h2>Contact Me</h2>
-            </div>
+            <h2 class="section-title"><h2>Contact Me</h2></h2>
             <div class="row">
                 <div class="col-lg-8 mx-auto text-center">
                     <p class="lead">Feel free to reach out for collaborations or just to say hello!</p>
@@ -1163,7 +1159,7 @@
     <!-- Footer -->
     <footer>
         <div class="container text-center">
-            <p>&copy; 2023 Saif Aldin Ahmed. All Rights Reserved.</p>
+            <p>&copy; 2025 Saif Aldin Ahmed. All Rights Reserved.</p>
         </div>
     </footer>
 
@@ -1173,35 +1169,27 @@
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
             anchor.addEventListener('click', function (e) {
                 e.preventDefault();
-                const targetId = this.getAttribute('href');
-                const targetElement = document.querySelector(targetId);
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
                 
-                if (targetElement) {
-                    targetElement.scrollIntoView({
-                        behavior: 'smooth'
-                    });
-                    
-                    // Close mobile navbar after clicking a link
-                    const navbarToggler = document.querySelector('.navbar-toggler');
-                    const navbarCollapse = document.querySelector('.navbar-collapse');
-                    if (navbarCollapse && navbarCollapse.classList.contains('show')) {
-                        navbarToggler.click();
-                    }
+                // Close mobile navbar after clicking a link
+                const navbarToggler = document.querySelector('.navbar-toggler');
+                const navbarCollapse = document.querySelector('.navbar-collapse');
+                if (navbarCollapse.classList.contains('show')) {
+                    navbarToggler.click();
                 }
             });
         });
         
         // Navbar background on scroll
         window.addEventListener('scroll', function() {
-            const navbar = document.querySelector('.navbar');
-            if (navbar) {
-                if (window.scrollY > 50) {
-                    navbar.style.padding = '0.5rem 0';
-                    navbar.style.boxShadow = '0 5px 20px rgba(0, 217, 255, 0.2)';
-                } else {
-                    navbar.style.padding = '1rem 0';
-                    navbar.style.boxShadow = '0 5px 20px rgba(0, 217, 255, 0.1)';
-                }
+            if (window.scrollY > 50) {
+                document.querySelector('.navbar').style.padding = '0.5rem 0';
+                document.querySelector('.navbar').style.boxShadow = '0 5px 20px rgba(0, 217, 255, 0.2)';
+            } else {
+                document.querySelector('.navbar').style.padding = '1rem 0';
+                document.querySelector('.navbar').style.boxShadow = '0 5px 20px rgba(0, 217, 255, 0.1)';
             }
         });
         
@@ -1210,7 +1198,7 @@
             const progressBars = document.querySelectorAll('.progress-bar');
             progressBars.forEach(bar => {
                 const width = bar.getAttribute('data-width');
-                if (isElementInViewport(bar) && width) {
+                if (isElementInViewport(bar)) {
                     bar.style.width = width + '%';
                 }
             });
@@ -1256,18 +1244,6 @@
                             item.classList.add('hidden');
                         }
                     });
-                });
-            });
-
-            // تحسينات تجربة اللمس على الهواتف
-            const buttons = document.querySelectorAll('.btn, .filter-btn, .card, .nav-link');
-            buttons.forEach(button => {
-                button.addEventListener('touchstart', function() {
-                    this.style.transform = 'scale(0.98)';
-                });
-                
-                button.addEventListener('touchend', function() {
-                    this.style.transform = '';
                 });
             });
         });
